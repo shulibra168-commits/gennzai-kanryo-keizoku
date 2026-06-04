@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>現在完了・継続用法マスター | Grammar Quest 04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e1a;
+  --surface:#1a1830;
+  --surface2:#231f3a;
+  --accent:#00c9a7;
+  --accent2:#fc5c7d;
+  --accent3:#7c5cfc;
+  --green:#2ed573;
+  --red:#ff4757;
+  --text:#f0eeff;
+  --muted:#8b7eb8;
+  --border:rgba(0,201,167,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Nunito','Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* 宇宙・星空エフェクト */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 50% 20%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 33% 85%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 15% 65%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(ellipse at 25% 15%, rgba(124,92,252,0.25), transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(0,201,167,0.18), transparent 45%),
+    radial-gradient(ellipse at 70% 25%, rgba(252,92,125,0.15), transparent 40%);
+  background-repeat:no-repeat;
+  animation:twinkle 8s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.75;}to{opacity:1;}}
+
+.app{
+  width:100%;
+  max-width:540px;
+}
+
+.screen{display:none;animation:fadeIn .45s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:26px 22px;
+  box-shadow:0 18px 50px rgba(0,0,0,0.45);
+}
+
+/* ===== タイトル画面 ===== */
+.badge-no{
+  display:inline-block;
+  font-family:'Nunito';
+  font-weight:900;
+  font-size:.78rem;
+  letter-spacing:2px;
+  color:var(--accent);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px 14px;
+  margin-bottom:14px;
+}
+.title{
+  font-weight:900;
+  font-size:1.85rem;
+  line-height:1.25;
+  margin-bottom:6px;
+  background:linear-gradient(120deg,var(--accent),var(--accent3) 60%,var(--accent2));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.subtitle{color:var(--muted);font-size:.95rem;font-weight:600;margin-bottom:20px;}
+
+.formula{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.formula .f-main{font-family:'Nunito';font-weight:800;font-size:1.08rem;color:var(--accent);margin-bottom:6px;}
+.formula .f-desc{font-size:.9rem;color:var(--text);font-weight:600;margin-bottom:4px;}
+.formula .f-ex{font-size:.85rem;color:var(--muted);font-weight:500;}
+.formula .f-ex b{color:var(--accent2);font-family:'Nunito';}
+
+.section-label{font-size:.82rem;font-weight:800;color:var(--muted);letter-spacing:1px;margin:20px 0 10px;}
+
+.opt-row{display:flex;gap:10px;}
+.choice{
+  flex:1;
+  background:var(--surface2);
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:13px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .18s ease;
+  font-weight:700;
+  color:var(--text);
+}
+.choice .c-emoji{font-size:1.3rem;display:block;margin-bottom:3px;}
+.choice .c-sub{font-size:.72rem;color:var(--muted);font-weight:600;}
+.choice:hover{background:#2b2747;}
+.choice.selected{border-color:var(--accent);background:rgba(0,201,167,0.12);}
+.choice.selected .c-sub{color:var(--accent);}
+
+.btn{
+  width:100%;
+  border:none;
+  border-radius:14px;
+  padding:16px;
+  font-family:'Nunito','Noto Sans JP';
+  font-weight:900;
+  font-size:1.08rem;
+  color:#0f0e1a;
+  background:linear-gradient(120deg,var(--accent),var(--accent3));
+  cursor:pointer;
+  margin-top:22px;
+  transition:transform .15s ease,box-shadow .15s ease;
+  box-shadow:0 8px 24px rgba(0,201,167,0.3);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,201,167,0.42);}
+.btn:active{transform:translateY(0);}
+.btn.secondary{background:linear-gradient(120deg,var(--accent3),var(--accent2));color:#fff;box-shadow:0 8px 24px rgba(124,92,252,0.3);}
+
+.best-line{text-align:center;color:var(--muted);font-size:.85rem;font-weight:600;margin-top:14px;}
+.best-line b{color:var(--accent);font-family:'Nunito';}
+
+/* ===== クイズ画面 ===== */
+.statbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;}
+.lives{font-size:1.15rem;letter-spacing:2px;}
+.stat-mini{display:flex;gap:14px;}
+.stat-mini .s{text-align:center;}
+.stat-mini .s .num{font-family:'Nunito';font-weight:900;font-size:1.05rem;color:var(--accent);line-height:1;}
+.stat-mini .s .lbl{font-size:.66rem;color:var(--muted);font-weight:700;}
+
+.progress-wrap{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:6px;}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:999px;transition:width .4s ease;}
+.q-count{text-align:right;font-size:.74rem;color:var(--muted);font-weight:700;margin-bottom:16px;}
+
+.q-type{
+  display:inline-block;
+  font-size:.74rem;font-weight:800;letter-spacing:1px;
+  color:var(--accent3);
+  background:rgba(124,92,252,0.14);
+  border-radius:999px;padding:5px 13px;margin-bottom:12px;
+}
+.q-text{
+  font-family:'Nunito','Noto Sans JP';
+  font-weight:800;
+  font-size:1.28rem;
+  line-height:1.5;
+  margin-bottom:12px;
+  white-space:pre-line;
+}
+.q-hint{
+  font-size:.86rem;color:var(--muted);font-weight:600;
+  background:var(--surface2);border-radius:10px;padding:9px 12px;margin-bottom:18px;
+}
+
+.answers{display:flex;flex-direction:column;gap:10px;}
+.ans{
+  background:var(--surface2);
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:14px 16px;
+  font-family:'Nunito','Noto Sans JP';
+  font-size:1.02rem;
+  font-weight:700;
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+  transition:all .16s ease;
+  display:flex;align-items:center;gap:11px;
+}
+.ans .key{
+  width:26px;height:26px;flex:none;
+  border-radius:8px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Nunito';font-weight:900;font-size:.85rem;color:var(--muted);
+}
+.ans:hover:not(.locked){background:#2b2747;transform:translateX(3px);}
+.ans.correct{border-color:var(--green);background:rgba(46,213,115,0.16);}
+.ans.correct .key{background:var(--green);color:#0f0e1a;}
+.ans.wrong{border-color:var(--red);background:rgba(255,71,87,0.16);}
+.ans.wrong .key{background:var(--red);color:#fff;}
+.ans.locked{cursor:default;}
+.ans.dim{opacity:.5;}
+
+.feedback{
+  margin-top:16px;
+  border-radius:14px;
+  padding:15px 16px;
+  display:none;
+  animation:fadeIn .3s ease;
+}
+.feedback.show{display:block;}
+.feedback.ok{background:rgba(46,213,115,0.12);border:1px solid rgba(46,213,115,0.4);}
+.feedback.ng{background:rgba(255,71,87,0.12);border:1px solid rgba(255,71,87,0.4);}
+.fb-head{font-weight:900;font-size:1.05rem;margin-bottom:7px;display:flex;align-items:center;gap:7px;}
+.feedback.ok .fb-head{color:var(--green);}
+.feedback.ng .fb-head{color:var(--red);}
+.fb-exp{font-size:.92rem;font-weight:600;line-height:1.55;margin-bottom:9px;}
+.fb-full{
+  font-family:'Nunito','Noto Sans JP';
+  font-size:.9rem;font-weight:700;
+  background:var(--bg);border-radius:10px;padding:10px 12px;
+  white-space:pre-line;line-height:1.5;
+  border-left:3px solid var(--accent);
+}
+
+.hidden{display:none !important;}
+
+/* ===== ゲームオーバー / リザルト ===== */
+.center{text-align:center;}
+.big-emoji{font-size:3.4rem;margin-bottom:10px;}
+.go-title{font-weight:900;font-size:1.8rem;margin-bottom:8px;}
+.go-sub{color:var(--muted);font-weight:600;margin-bottom:18px;}
+
+.grade{
+  font-family:'Nunito';font-weight:900;font-size:5rem;line-height:1;
+  margin:6px 0 4px;
+}
+.grade.S{color:#ffd700;text-shadow:0 0 24px rgba(255,215,0,.5);}
+.grade.A{color:var(--accent);text-shadow:0 0 20px rgba(0,201,167,.4);}
+.grade.B{color:var(--accent3);}
+.grade.C{color:var(--accent2);}
+
+.score-big{font-family:'Nunito';font-weight:900;font-size:2.2rem;color:var(--text);}
+.score-big small{font-size:1rem;color:var(--muted);}
+
+.result-stats{display:flex;justify-content:center;gap:22px;margin:16px 0 6px;}
+.result-stats .s .num{font-family:'Nunito';font-weight:900;font-size:1.4rem;color:var(--accent);}
+.result-stats .s .lbl{font-size:.72rem;color:var(--muted);font-weight:700;}
+
+.review{margin-top:18px;text-align:left;}
+.review-item{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--surface2);border-radius:12px;padding:11px 13px;margin-bottom:8px;
+}
+.review-item .mark{font-size:1.1rem;flex:none;line-height:1.4;}
+.review-item .rq{font-family:'Nunito','Noto Sans JP';font-weight:700;font-size:.9rem;line-height:1.45;white-space:pre-line;}
+.review-item .ra{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:3px;}
+.review-item .ra b{color:var(--accent);font-family:'Nunito';}
+
+.new-best{color:#ffd700;font-weight:900;margin-top:10px;animation:fadeIn .5s ease;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 1. タイトル画面 ===== -->
+  <section id="titleScreen" class="screen active">
+    <div class="card">
+      <span class="badge-no">GRAMMAR QUEST 04</span>
+      <h1 class="title">現在完了・継続用法<br>マスター</h1>
+      <p class="subtitle">「ずっと〜している」を for / since で表そう 🌟</p>
+
+      <div class="formula">
+        <div class="f-main">主語 + have / has + 過去分詞 ~</div>
+        <div class="f-desc">過去から今まで「（ずっと）〜している」という<b>継続</b>を表す</div>
+        <div class="f-ex">例：I <b>have lived</b> here for ten years.（私は10年間ずっとここに住んでいます。）</div>
+      </div>
+
+      <div class="formula">
+        <div class="f-main">for + 期間 ／ since + 起点</div>
+        <div class="f-desc"><b>for</b>＝どのくらいの間／<b>since</b>＝いつから</div>
+        <div class="f-ex"><b>for</b> ten years（10年間）／ <b>since</b> 2020（2020年から）</div>
+      </div>
+
+      <div class="section-label">レベルを選ぼう</div>
+      <div class="answers" id="levelSelect">
+        <button class="ans" data-level="1"><span class="key">🌱</span>Level 1　基本（have/has・過去分詞・訳）</button>
+        <button class="ans" data-level="2"><span class="key">🌿</span>Level 2　応用（for/since・語順・誤り訂正）</button>
+        <button class="ans" data-level="3"><span class="key">🔥</span>Level 3　超難問（ひっかけ・vs過去形）</button>
+      </div>
+
+      <div class="section-label">ライフの数を選ぼう</div>
+      <div class="opt-row" id="lifeSelect">
+        <div class="choice" data-life="3"><span class="c-emoji">❤️❤️❤️</span><span class="c-sub">かんたん</span></div>
+        <div class="choice" data-life="2"><span class="c-emoji">❤️❤️</span><span class="c-sub">ふつう</span></div>
+        <div class="choice" data-life="1"><span class="c-emoji">❤️</span><span class="c-sub">むずかしい</span></div>
+      </div>
+
+      <button class="btn" id="startBtn">クエスト開始 🚀</button>
+      <div class="best-line">このレベルのベストスコア：<b id="bestTitle">0</b> pt</div>
+    </div>
+  </section>
+
+  <!-- ===== 2. クイズ画面 ===== -->
+  <section id="quizScreen" class="screen">
+    <div class="card">
+      <div class="statbar">
+        <div class="lives" id="livesView">❤️❤️❤️</div>
+        <div class="stat-mini">
+          <div class="s"><div class="num" id="scoreView">0</div><div class="lbl">SCORE</div></div>
+          <div class="s"><div class="num" id="streakView">0</div><div class="lbl">れんぞく</div></div>
+          <div class="s"><div class="num" id="accView">100%</div><div class="lbl">正解率</div></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="q-count" id="qCount">1 / 10</div>
+
+      <div class="q-type" id="qType">空欄を埋めよう</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-hint" id="qHint"></div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="feedback" id="feedback">
+        <div class="fb-head" id="fbHead"></div>
+        <div class="fb-exp" id="fbExp"></div>
+        <div class="fb-full" id="fbFull"></div>
+      </div>
+
+      <button class="btn hidden" id="nextBtn">次の問題へ →</button>
+    </div>
+  </section>
+
+  <!-- ===== 3. ゲームオーバー画面 ===== -->
+  <section id="gameOverScreen" class="screen">
+    <div class="card center">
+      <div class="big-emoji">💀</div>
+      <div class="go-title">ゲームオーバー</div>
+      <div class="go-sub">ライフがなくなりました…でも、よくがんばった！</div>
+      <div class="score-big" id="goScore">0 <small>pt</small></div>
+      <div class="result-stats">
+        <div class="s"><div class="num" id="goCorrect">0</div><div class="lbl">正解数</div></div>
+        <div class="s"><div class="num" id="goReached">0</div><div class="lbl">挑戦した問題</div></div>
+      </div>
+      <button class="btn" id="goRetryBtn">もう一度挑戦 🔄</button>
+      <button class="btn secondary" id="goTitleBtn">タイトルへ戻る 🏠</button>
+    </div>
+  </section>
+
+  <!-- ===== 4. リザルト画面 ===== -->
+  <section id="resultScreen" class="screen">
+    <div class="card center">
+      <div class="go-sub" style="margin-bottom:2px;">クエスト クリア！</div>
+      <div class="grade" id="gradeView">A</div>
+      <div class="score-big" id="resScore">0 <small>pt</small></div>
+      <div class="new-best hidden" id="newBest">🎉 ベストスコア更新！</div>
+      <div class="result-stats">
+        <div class="s"><div class="num" id="resCorrect">0/10</div><div class="lbl">正解数</div></div>
+        <div class="s"><div class="num" id="resAcc">100%</div><div class="lbl">正解率</div></div>
+        <div class="s"><div class="num" id="resBest">0</div><div class="lbl">ベスト</div></div>
+      </div>
+
+      <div class="review" id="review"></div>
+
+      <button class="btn" id="resRetryBtn">もう一度挑戦 🔄</button>
+      <button class="btn secondary" id="resTitleBtn">タイトルへ戻る 🏠</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   Grammar Quest 04 — 現在完了・継続用法（for / since）
+   ========================================================= */
+
+const QUESTIONS = {
+  /* ===== 🌱 Level 1：基本 ===== */
+  1:[
+    {type:'空欄を埋めよう', q:'She _____ lived in Tokyo for five years.', hint:'主語が She（三人称単数）のとき…', options:['has','have','is','are'], answer:0, explanation:'主語が三人称単数（She / He / It など）のときは has を使います。', full:'She has lived in Tokyo for five years.\n（彼女は5年間ずっと東京に住んでいます。）'},
+    {type:'空欄を埋めよう', q:'I _____ known him for ten years.', hint:'主語が I のとき…', options:['have','has','am','was'], answer:0, explanation:'主語が I / you / we / they のときは have を使います。', full:'I have known him for ten years.\n（私は彼を10年間ずっと知っています。）'},
+    {type:'過去分詞を選ぼう', q:'We have _____ here since 2020.', hint:'live の過去分詞は？', options:['lived','live','living','lives'], answer:0, explanation:'現在完了は〈have/has + 過去分詞〉。live の過去分詞は lived です。', full:'We have lived here since 2020.\n（私たちは2020年からずっとここに住んでいます。）'},
+    {type:'過去分詞を選ぼう', q:'He has _____ a teacher for twenty years.', hint:'be 動詞の過去分詞は？', options:['been','be','was','is'], answer:0, explanation:'be 動詞の過去分詞は been。has been で「ずっと〜である」を表します。', full:'He has been a teacher for twenty years.\n（彼は20年間ずっと先生です。）'},
+    {type:'日本語訳を選ぼう', q:'I have studied English for three years.', hint:'for three years ＝？', options:['私は3年間（ずっと）英語を勉強しています','私は3年前に英語を勉強しました','私は3年後に英語を勉強します','私は英語を3回勉強しました'], answer:0, explanation:'継続用法で「（ずっと）〜している」。for three years は「3年間」です。', full:'I have studied English for three years.\n（私は3年間ずっと英語を勉強しています。）'},
+    {type:'for / since を選ぼう', q:'I have lived here _____ ten years.', hint:'「10年間」は期間？ 起点？', options:['for','since','in','at'], answer:0, explanation:'ten years（10年間）は「期間」なので for を使います。', full:'I have lived here for ten years.\n（私は10年間ずっとここに住んでいます。）'},
+    {type:'for / since を選ぼう', q:'She has known me _____ 2015.', hint:'2015 は「いつから」？', options:['since','for','from','at'], answer:0, explanation:'2015（2015年）は「起点」なので since を使います。', full:'She has known me since 2015.\n（彼女は2015年からずっと私を知っています。）'},
+    {type:'空欄を埋めよう', q:'They _____ been friends for a long time.', hint:'主語が They のとき…', options:['have','has','are','were'], answer:0, explanation:'They は複数なので have を使います。', full:'They have been friends for a long time.\n（彼らは長い間ずっと友達です。）'},
+    {type:'過去分詞を選ぼう', q:'I have _____ this car for two years.', hint:'have（持つ）の過去分詞は？', options:['had','have','has','having'], answer:0, explanation:'have（持つ）の過去分詞は had です。', full:'I have had this car for two years.\n（私はこの車を2年間ずっと持っています。）'},
+    {type:'日本語訳を選ぼう', q:'We have been busy since this morning.', hint:'since this morning ＝？', options:['私たちは今朝からずっと忙しい','私たちは今朝忙しかった','私たちは今朝まで忙しかった','私たちは毎朝忙しい'], answer:0, explanation:'since this morning は「今朝から」。現在完了で「今もずっと忙しい」を表します。', full:'We have been busy since this morning.\n（私たちは今朝からずっと忙しいです。）'},
+    {type:'空欄を埋めよう', q:'My father _____ worked at the bank for fifteen years.', hint:'My father＝三人称単数', options:['has','have','is','does'], answer:0, explanation:'My father は三人称単数なので has を使います。', full:'My father has worked at the bank for fifteen years.\n（私の父は15年間ずっとその銀行で働いています。）'},
+    {type:'for / since を選ぼう', q:'We have studied together _____ last spring.', hint:'last spring は「〜から」？', options:['since','for','in','on'], answer:0, explanation:'last spring（去年の春）は起点なので since を使います。', full:'We have studied together since last spring.\n（私たちは去年の春からずっと一緒に勉強しています。）'},
+    {type:'過去分詞を選ぼう', q:'She has _____ that bag since her birthday.', hint:'want の過去分詞は？', options:['wanted','want','wants','wanting'], answer:0, explanation:'want の過去分詞は wanted です。', full:'She has wanted that bag since her birthday.\n（彼女は誕生日からずっとそのカバンを欲しがっています。）'},
+    {type:'日本語訳を選ぼう', q:'He has been sick for a week.', hint:'for a week ＝？', options:['彼は1週間ずっと病気だ','彼は1週間前に病気だった','彼は1週間で治った','彼は来週病気になる'], answer:0, explanation:'for a week は「1週間（ずっと）」。継続用法です。', full:'He has been sick for a week.\n（彼は1週間ずっと病気です。）'},
+    {type:'過去分詞を選ぼう', q:'I have _____ in this town since I was born.', hint:'live の過去分詞は？', options:['lived','live','lives','living'], answer:0, explanation:'live の過去分詞は lived。since I was born で「生まれてからずっと」。', full:'I have lived in this town since I was born.\n（私は生まれてからずっとこの町に住んでいます。）'},
+    {type:'for / since を選ぼう', q:'They have been here _____ three hours.', hint:'three hours は期間', options:['for','since','at','by'], answer:0, explanation:'three hours（3時間）は期間なので for を使います。', full:'They have been here for three hours.\n（彼らは3時間ずっとここにいます。）'},
+    {type:'過去分詞を選ぼう', q:'We have _____ each other since elementary school.', hint:'know の過去分詞は？（knew は過去形）', options:['known','knew','know','knowing'], answer:0, explanation:'know の過去分詞は known。knew は過去形なので注意。', full:'We have known each other since elementary school.\n（私たちは小学校からずっとお互いを知っています。）'},
+    {type:'日本語訳を選ぼう', q:'She has played the piano for eight years.', hint:'継続用法', options:['彼女は8年間ずっとピアノを弾いている','彼女は8年前にピアノを弾いた','彼女は8回ピアノを弾いた','彼女は8年後にピアノを弾く'], answer:0, explanation:'「8年間ずっと弾いている」という継続を表します。', full:'She has played the piano for eight years.\n（彼女は8年間ずっとピアノを弾いています。）'},
+    {type:'空欄を埋めよう', q:'It _____ been cold since last week.', hint:'It は三人称単数', options:['has','have','is','was'], answer:0, explanation:'It は三人称単数なので has を使います。', full:'It has been cold since last week.\n（先週からずっと寒いです。）'},
+    {type:'for / since を選ぼう', q:'I have wanted a dog _____ a long time.', hint:'a long time は期間', options:['for','since','in','from'], answer:0, explanation:'a long time（長い間）は期間なので for を使います。', full:'I have wanted a dog for a long time.\n（私は長い間ずっと犬を欲しがっています。）'}
+  ],
+
+  /* ===== 🌿 Level 2：応用 ===== */
+  2:[
+    {type:'正しい文を選ぼう', q:'「私は10年間ずっと彼を知っています。」', hint:'know の過去分詞 ＋ 期間は for', options:['I have known him for ten years.','I knew him for ten years.','I have known him since ten years.','I know him for ten years.'], answer:0, explanation:'継続は〈have + 過去分詞(known)〉。期間は for。since ten years は誤りです。', full:'I have known him for ten years.\n（私は10年間ずっと彼を知っています。）'},
+    {type:'for / since を選ぼう', q:'He has been in Japan _____ he was ten years old.', hint:'うしろは「文（起点）」', options:['since','for','when','while'], answer:0, explanation:'〈since + 主語 + 動詞〉で起点を表せます。「彼が10歳のときから」。', full:'He has been in Japan since he was ten years old.\n（彼は10歳のときからずっと日本にいます。）'},
+    {type:'誤りを選ぼう', q:'I have studied French since five years.', hint:'five years は期間？ 起点？', options:['since → for','studied → study','have → has','誤りなし'], answer:0, explanation:'five years（5年間）は期間なので for が正しい。since は起点に使います。', full:'I have studied French for five years.\n（私は5年間ずっとフランス語を勉強しています。）'},
+    {type:'語順を選ぼう', q:'正しい語順は？（「彼女は朝からずっと忙しい」）', hint:'has + been + 形容詞 + since ~', options:['She has been busy since morning.','She busy has been since morning.','She has busy been since morning.','Since morning she busy has been.'], answer:0, explanation:'〈主語 + has + been + 形容詞 + since ...〉の語順です。', full:'She has been busy since morning.\n（彼女は朝からずっと忙しいです。）'},
+    {type:'誤り訂正', q:'She have lived in Osaka for six years.', hint:'主語は She', options:['have → has','lived → live','for → since','誤りなし'], answer:0, explanation:'主語が三人称単数 She なので has が正しいです。', full:'She has lived in Osaka for six years.\n（彼女は6年間ずっと大阪に住んでいます。）'},
+    {type:'for / since を選ぼう', q:'We have been friends _____ we met in 2018.', hint:'うしろは「文」', options:['since','for','before','after'], answer:0, explanation:'〈since + 主語 + 動詞〉で「〜して以来」。出来事を起点にできます。', full:'We have been friends since we met in 2018.\n（私たちは2018年に出会って以来ずっと友達です。）'},
+    {type:'正しい文を選ぼう', q:'「あなたはどのくらいの間ここに住んでいますか。」', hint:'期間をたずねる How long', options:['How long have you lived here?','How long do you live here?','How long did you live here?','How long are you living here?'], answer:0, explanation:'継続の期間をたずねるときは〈How long have/has + 主語 + 過去分詞 ...?〉。', full:'How long have you lived here?\n（あなたはどのくらいの間ここに住んでいますか。）'},
+    {type:'誤りを選ぼう', q:'I have been knowing her since 2019.', hint:'know は状態を表す動詞', options:['been knowing → known','since → for','have → has','誤りなし'], answer:0, explanation:'know は状態動詞なので進行形にしません。継続は have known と表します。', full:'I have known her since 2019.\n（私は2019年からずっと彼女を知っています。）'},
+    {type:'for / since を選ぼう', q:'My grandmother has been in the hospital _____ three days.', hint:'three days は期間', options:['for','since','in','during'], answer:0, explanation:'three days（3日間）は期間なので for を使います。', full:'My grandmother has been in the hospital for three days.\n（祖母は3日間ずっと入院しています。）'},
+    {type:'正しい文を選ぼう', q:'「彼は子どものころからずっとサッカーが好きです。」', hint:'like の継続 ＋ 起点 since', options:['He has liked soccer since he was a child.','He likes soccer since he was a child.','He liked soccer for he was a child.','He has liked soccer for he was a child.'], answer:0, explanation:'継続は has liked。「子どものころから」は起点なので since he was a child。', full:'He has liked soccer since he was a child.\n（彼は子どものころからずっとサッカーが好きです。）'},
+    {type:'誤り訂正', q:'How long are you been here?', hint:'現在完了の疑問文の形', options:['are → have','been → being','here → there','誤りなし'], answer:0, explanation:'現在完了の疑問文は have/has を使います。How long have you been here? が正しい形です。', full:'How long have you been here?\n（あなたはどのくらいの間ここにいますか。）'},
+    {type:'for / since を選ぼう', q:'They have studied Japanese _____ two months.', hint:'two months は期間', options:['for','since','at','from'], answer:0, explanation:'two months（2か月間）は期間なので for を使います。', full:'They have studied Japanese for two months.\n（彼らは2か月間ずっと日本語を勉強しています。）'},
+    {type:'誤りを選ぼう', q:'She has been a nurse since ten years.', hint:'ten years は期間', options:['since → for','been → being','has → have','誤りなし'], answer:0, explanation:'ten years は期間なので for。「since + 期間」は誤りです。', full:'She has been a nurse for ten years.\n（彼女は10年間ずっと看護師です。）'},
+    {type:'正しい文を選ぼう', q:'「私は昨日からずっと頭が痛い。」', hint:'起点は since yesterday', options:['I have had a headache since yesterday.','I had a headache since yesterday.','I have a headache for yesterday.','I have had a headache for yesterday.'], answer:0, explanation:'have a headache（頭痛がする）の継続。起点 yesterday は since。', full:'I have had a headache since yesterday.\n（私は昨日からずっと頭が痛いです。）'},
+    {type:'語順を選ぼう', q:'正しい語順は？（「あなたは長い間ずっと日本にいるのですか」）', hint:'疑問文の語順', options:['Have you been in Japan for a long time?','You have been in Japan for a long time?','Have been you in Japan for a long time?','Do you have been in Japan for a long time?'], answer:0, explanation:'現在完了の疑問文は〈Have/Has + 主語 + 過去分詞 ...?〉。', full:'Have you been in Japan for a long time?\n（あなたは長い間ずっと日本にいるのですか。）'},
+    {type:'for / since を選ぼう', q:'He has wanted to be a doctor _____ he was small.', hint:'うしろは「文」', options:['since','for','when','that'], answer:0, explanation:'〈since + 主語 + 動詞〉で起点を表します。「小さいころから」。', full:'He has wanted to be a doctor since he was small.\n（彼は小さいころからずっと医者になりたいと思っています。）'},
+    {type:'誤り訂正', q:'We have know each other for years.', hint:'have のうしろは？', options:['know → known','have → has','for → since','誤りなし'], answer:0, explanation:'現在完了は〈have + 過去分詞〉。know の過去分詞 known が正しいです。', full:'We have known each other for years.\n（私たちは何年もずっとお互いを知っています。）'},
+    {type:'日本語訳を選ぼう', q:'How long has she been in the club?', hint:'How long ＋ 継続', options:['彼女はどのくらいの間そのクラブに入っていますか','彼女はいつそのクラブに入りましたか','彼女はなぜそのクラブに入ったのですか','彼女はそのクラブに入りますか'], answer:0, explanation:'How long have/has ...? は「どのくらいの間〜していますか」と継続の期間をたずねます。', full:'How long has she been in the club?\n（彼女はどのくらいの間そのクラブに入っていますか。）'},
+    {type:'正しい文を選ぼう', q:'「私の兄は2020年からずっとその会社で働いています。」', hint:'三人称単数 ＋ 起点 since', options:['My brother has worked for the company since 2020.','My brother have worked for the company since 2020.','My brother has worked for the company for 2020.','My brother worked for the company since 2020.'], answer:0, explanation:'主語は三人称単数なので has。2020 は起点なので since。', full:'My brother has worked for the company since 2020.\n（私の兄は2020年からずっとその会社で働いています。）'},
+    {type:'誤りを選ぼう', q:'I have lived here since three years.', hint:'three years は期間', options:['since → for','lived → live','have → has','誤りなし'], answer:0, explanation:'three years（3年間）は期間なので for。since は起点に使います。', full:'I have lived here for three years.\n（私は3年間ずっとここに住んでいます。）'}
+  ],
+
+  /* ===== 🔥 Level 3：超難問 ===== */
+  3:[
+    {type:'ひっかけ問題', q:'I _____ to Kyoto last year.', hint:'last year は「過去の1点」', options:['went','have gone','have been','go'], answer:0, explanation:'last year は過去の特定の時。現在完了は使えず、過去形 went を使います。継続用法は当てはまりません。', full:'I went to Kyoto last year.\n（私は去年京都に行きました。）'},
+    {type:'現在完了 vs 過去形', q:'「今も住んでいる」ことを表すのはどれ？', hint:'継続用法は「今も続いている」', options:['I have lived in Nara for ten years.','I lived in Nara for ten years.','I live in Nara ten years ago.','I will live in Nara for ten years.'], answer:0, explanation:'現在完了の継続用法は「今も続いている」。過去形 lived は「今は住んでいない」を表します。', full:'I have lived in Nara for ten years.\n（私は10年間ずっと奈良に住んでいます＝今も住んでいる。）'},
+    {type:'文意判断', q:'"We have been here since noon." が表すのは？', hint:'since noon ＋ 現在完了', options:['正午からずっと今もここにいる','正午にここに来て、もう帰った','正午までここにいた','正午にここに来る予定だ'], answer:0, explanation:'since noon（正午から）＋ 現在完了で「正午から今までずっといる」を表します。', full:'We have been here since noon.\n（私たちは正午からずっとここにいます。）'},
+    {type:'ひっかけ問題', q:'She has been busy _____.', hint:'現在完了と一緒に使えるのは？', options:['since Monday','yesterday','two days ago','last night'], answer:0, explanation:'yesterday / ago / last night は過去の一点で過去形と使います。継続には since Monday のような起点が合います。', full:'She has been busy since Monday.\n（彼女は月曜日からずっと忙しいです。）'},
+    {type:'類似表現の比較', q:'「私は彼を5年間知っている」を正しく表すのは？', hint:'know は状態動詞', options:['I have known him for five years.','I have been knowing him for five years.','I am knowing him for five years.','I know him since five years.'], answer:0, explanation:'know は状態動詞なので進行形にせず have known。期間は for。', full:'I have known him for five years.\n（私は彼を5年間ずっと知っています。）'},
+    {type:'文意判断', q:'"I have wanted this game for months." のニュアンスは？', hint:'継続用法 ＋ for months', options:['何か月も前から今もずっと欲しいと思っている','何か月か前に欲しかったが今はいらない','来月このゲームが欲しくなる','何回もこのゲームを買った'], answer:0, explanation:'継続用法 ＋ for months で「何か月も前から今もずっと欲しい」を表します。', full:'I have wanted this game for months.\n（私は何か月もずっとこのゲームが欲しいと思っています。）'},
+    {type:'現在完了 vs 過去形', q:'空欄に入るのは？\nWhen I was a child, I _____ in Hokkaido. But now I live in Tokyo.', hint:'But now I live...（今は違う）', options:['lived','have lived','have been','live'], answer:0, explanation:'「今は東京に住んでいる」ので、過去の話は過去形 lived。現在完了は使えません。', full:'When I was a child, I lived in Hokkaido.\n（子どものころ、私は北海道に住んでいました。）'},
+    {type:'ひっかけ問題', q:'How long _____ you had this watch?', hint:'had（過去分詞）に注目', options:['have','do','are','did'], answer:0, explanation:'had（過去分詞）があるので現在完了の疑問文。How long have you had ...? が正しい形です。', full:'How long have you had this watch?\n（あなたはこの時計をどのくらいの間持っていますか。）'},
+    {type:'類似表現の比較', q:'「彼女は2時間前からここにいる」を正しく表すのは？', hint:'「2時間前から」＝「2時間（の間）」', options:['She has been here for two hours.','She has been here since two hours.','She has been here two hours ago.','She is here for two hours ago.'], answer:0, explanation:'「2時間前から（今まで）」は期間2時間なので for two hours。since two hours や ago は誤り。', full:'She has been here for two hours.\n（彼女は2時間前からずっとここにいます。）'},
+    {type:'文意判断', q:'文法的に正しく、かつ「継続」を表すのはどれ？', hint:'動詞の形と for/since', options:['It has been hot since last week.','It is hot since last week.','It was hot for last week.','It has been hot last week.'], answer:0, explanation:'〈has been + 形容詞 + since 起点〉で継続。is は現在形、last week は過去なので不可。', full:'It has been hot since last week.\n（先週からずっと暑いです。）'},
+    {type:'ひっかけ問題', q:'My uncle has lived in America _____ 2010.', hint:'2010 は「年（起点）」', options:['since','for','in','at'], answer:0, explanation:'2010 は「2010年（から）」という起点なので since。「for 2010」は誤り。', full:'My uncle has lived in America since 2010.\n（おじは2010年からずっとアメリカに住んでいます。）'},
+    {type:'文意判断', q:'"I have studied English since I was six." の意味は？', hint:'since I was six', options:['6歳のときから今もずっと英語を勉強している','6歳のときに英語を勉強した','6歳まで英語を勉強した','6歳のころ英語が好きだった'], answer:0, explanation:'〈since + 主語 + 過去形〉で「〜のときからずっと（今も）」を表します。', full:'I have studied English since I was six.\n（私は6歳のときから今もずっと英語を勉強しています。）'},
+    {type:'類似表現の比較', q:'「どのくらい長く〜していますか」をたずねる正しい文は？', hint:'期間をたずねる疑問詞', options:['How long has he been sick?','How many has he been sick?','How much has he been sick?','How often has he been sick?'], answer:0, explanation:'期間（どのくらい長く）は How long。How often は「頻度」をたずねます。', full:'How long has he been sick?\n（彼はどのくらいの間ずっと病気ですか。）'},
+    {type:'ひっかけ問題', q:'We _____ good friends since we were in kindergarten.', hint:'be 動詞の過去分詞 ＋ have', options:['have been','were','are','have being'], answer:0, explanation:'since（起点）があり「今もずっと友達」なので現在完了 have been。were だと「今は違う」になります。', full:'We have been good friends since we were in kindergarten.\n（私たちは幼稚園のときからずっと仲の良い友達です。）'},
+    {type:'文意判断', q:'「私は東京に来て3年になります」と最も近いのは？', hint:'「来て3年」＝3年間ずっといる', options:['I have been in Tokyo for three years.','I came to Tokyo for three years.','I will be in Tokyo for three years.','I was in Tokyo three years ago.'], answer:0, explanation:'「来て3年になる＝3年間ずっといる」は継続用法 have been ... for three years。', full:'I have been in Tokyo for three years.\n（私は東京に来て3年になります。）'},
+    {type:'誤りを選ぼう', q:'She has been to Paris for five years.', hint:'have been to の意味は？', options:['been to → lived in','for → since','has → have','誤りなし'], answer:0, explanation:'have been to は「〜へ行ったことがある（経験）」。継続「5年間住んでいる」なら lived in が適切です。', full:'She has lived in Paris for five years.\n（彼女は5年間ずっとパリに住んでいます。）'},
+    {type:'類似表現の比較', q:'「ずっと〜したいと思い続けている」を正しく表すのは？', hint:'want の継続 ＋ since', options:['I have wanted a piano since last year.','I want a piano since last year.','I am wanting a piano for last year.','I wanted a piano since last year.'], answer:0, explanation:'継続は have wanted。last year は起点なので since。', full:'I have wanted a piano since last year.\n（私は去年からずっとピアノが欲しいと思っています。）'},
+    {type:'ひっかけ問題', q:'空欄に入らないものはどれ？\nI have lived here _____.', hint:'現在完了の継続と使えないものは？', options:['two years ago','for two years','since 2022','for a long time'], answer:0, explanation:'〜ago は過去の一点を表し過去形と使います。現在完了の継続用法とは一緒に使えません。', full:'I have lived here for two years.\n（私は2年間ずっとここに住んでいます。）'},
+    {type:'文意判断', q:'"Tom has been in the library since this morning." から分かることは？', hint:'since this morning ＋ 現在完了', options:['トムは今もまだ図書館にいる','トムは今朝図書館を出た','トムは今朝図書館に行く予定だ','トムは図書館に一度も行ったことがない'], answer:0, explanation:'「今朝からずっと（今も）図書館にいる」を表します。', full:'Tom has been in the library since this morning.\n（トムは今朝からずっと図書館にいます。）'},
+    {type:'類似表現の比較', q:'「彼女とは知り合って10年だ」を最も自然に表すのは？', hint:'知り合って10年＝10年間知っている', options:['I have known her for ten years.','I knew her for ten years.','I have known her since ten years.','I am knowing her for ten years.'], answer:0, explanation:'「知り合って10年＝10年間ずっと知っている」は have known ... for ten years。', full:'I have known her for ten years.\n（私は彼女と知り合って10年になります。）'}
+  ]
+};
+
+/* ===== 状態 ===== */
+const LS_PREFIX = 'gq_ppc_cont_lv'; // gq_ppc_cont_lv1 / lv2 / lv3
+let level = 1, maxLives = 3, lives = 3;
+let score = 0, streak = 0, current = 0, correctCount = 0;
+let questions = [];
+let results = [];
+let answered = false;
+
+/* ===== 要素 ===== */
+const $ = id => document.getElementById(id);
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ===== タイトル：選択UI ===== */
+function refreshLevelUI(){
+  document.querySelectorAll('#levelSelect .ans').forEach(b=>{
+    b.classList.toggle('correct', Number(b.dataset.level)===level);
+  });
+}
+function refreshLifeUI(){
+  document.querySelectorAll('#lifeSelect .choice').forEach(c=>{
+    c.classList.toggle('selected', Number(c.dataset.life)===maxLives);
+  });
+}
+function bestKey(lv){ return LS_PREFIX + lv; }
+function getBest(lv){ return Number(localStorage.getItem(bestKey(lv)) || 0); }
+function refreshBestTitle(){ $('bestTitle').textContent = getBest(level); }
+
+document.querySelectorAll('#levelSelect .ans').forEach(b=>{
+  b.addEventListener('click', ()=>{ level = Number(b.dataset.level); refreshLevelUI(); refreshBestTitle(); });
+});
+document.querySelectorAll('#lifeSelect .choice').forEach(c=>{
+  c.addEventListener('click', ()=>{ maxLives = Number(c.dataset.life); refreshLifeUI(); });
+});
+
+/* ===== ユーティリティ ===== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+/* プールから10問抽出＋選択肢シャッフル */
+function buildQuestions(){
+  const pool = shuffle(QUESTIONS[level]).slice(0,10);
+  return pool.map(q=>{
+    const correctText = q.options[q.answer];
+    const shuffledOptions = shuffle(q.options);
+    return {
+      type:q.type, q:q.q, hint:q.hint,
+      options:shuffledOptions,
+      answer:shuffledOptions.indexOf(correctText),
+      explanation:q.explanation, full:q.full
+    };
+  });
+}
+
+/* ===== ゲーム開始 ===== */
+function startGame(){
+  lives = maxLives;
+  score = 0; streak = 0; current = 0; correctCount = 0;
+  results = [];
+  questions = buildQuestions();
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function heartsString(n){ return n>0 ? '❤️'.repeat(n) : '🖤'; }
+
+function updateStats(){
+  $('livesView').textContent = heartsString(lives);
+  $('scoreView').textContent = score;
+  $('streakView').textContent = streak;
+  const done = current; // すでに解いた数
+  const acc = done>0 ? Math.round((correctCount/done)*100) : 100;
+  $('accView').textContent = acc + '%';
+  const prog = (current/questions.length)*100;
+  $('progressBar').style.width = prog + '%';
+  $('qCount').textContent = (current+1) + ' / ' + questions.length;
+}
+
+function renderQuestion(){
+  answered = false;
+  const q = questions[current];
+  updateStats();
+
+  $('qType').textContent = q.type;
+  $('qText').textContent = q.q;
+  $('qHint').innerHTML = '💡 ' + q.hint;
+
+  const keys = ['A','B','C','D'];
+  const wrap = $('answers');
+  wrap.innerHTML = '';
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'ans';
+    btn.innerHTML = '<span class="key">'+keys[i]+'</span>' + opt;
+    btn.addEventListener('click', ()=>selectAnswer(i));
+    wrap.appendChild(btn);
+  });
+
+  const fb = $('feedback');
+  fb.className = 'feedback';
+  $('nextBtn').classList.add('hidden');
+}
+
+function selectAnswer(idx){
+  if(answered) return;
+  answered = true;
+  const q = questions[current];
+  const isCorrect = idx === q.answer;
+  const btns = document.querySelectorAll('#answers .ans');
+
+  btns.forEach((b,i)=>{
+    b.classList.add('locked');
+    if(i===q.answer) b.classList.add('correct');
+    else if(i===idx) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  // スコア・ライフ計算
+  let gained = 0;
+  if(isCorrect){
+    correctCount++;
+    streak++;
+    gained = 100;
+    if(streak>=2) gained += Math.min(streak*10, 50); // 連続ボーナス（上限50）
+    score += gained;
+  }else{
+    streak = 0;
+    lives--;
+  }
+
+  // 結果記録
+  results.push({q:q.q, full:q.full, correct:isCorrect});
+
+  // フィードバック表示
+  const fb = $('feedback');
+  fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'ng');
+  $('fbHead').textContent = isCorrect ? ('せいかい！ +' + gained + 'pt') : 'おしい！';
+  // 先頭のアイコン
+  $('fbHead').textContent = (isCorrect ? '⭕ せいかい！ +' + gained + 'pt' : '❌ ざんねん…');
+  $('fbExp').textContent = q.explanation;
+  $('fbFull').textContent = q.full;
+
+  updateStats();
+
+  // 次へボタン（⚠️ ライフ0でも自動遷移しない）
+  const nb = $('nextBtn');
+  nb.classList.remove('hidden');
+  if(lives<=0){
+    nb.textContent = 'ゲームオーバーへ 💀';
+    nb.onclick = ()=>showGameOver();
+  }else{
+    nb.textContent = (current+1 >= questions.length) ? '結果を見る 🏆' : '次の問題へ →';
+    nb.onclick = ()=>nextQuestion();
+  }
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= questions.length){
+    showResult();
+  }else{
+    renderQuestion();
+  }
+}
+
+/* ===== ゲームオーバー ===== */
+function showGameOver(){
+  $('goScore').innerHTML = score + ' <small>pt</small>';
+  $('goCorrect').textContent = correctCount;
+  $('goReached').textContent = results.length;
+  // ベスト更新（ゲームオーバーでも記録）
+  saveBest();
+  showScreen('gameOverScreen');
+}
+
+/* ===== リザルト ===== */
+function calcGrade(){
+  const total = questions.length;
+  if(correctCount === total) return 'S';
+  const ratio = correctCount/total;
+  if(ratio >= 0.8) return 'A';
+  if(ratio >= 0.6) return 'B';
+  return 'C';
+}
+
+function saveBest(){
+  const prev = getBest(level);
+  if(score > prev){
+    localStorage.setItem(bestKey(level), score);
+    return true;
+  }
+  return false;
+}
+
+function showResult(){
+  const grade = calcGrade();
+  const total = questions.length;
+  const acc = Math.round((correctCount/total)*100);
+  const isNewBest = saveBest();
+
+  $('gradeView').textContent = grade;
+  $('gradeView').className = 'grade ' + grade;
+  $('resScore').innerHTML = score + ' <small>pt</small>';
+  $('resCorrect').textContent = correctCount + '/' + total;
+  $('resAcc').textContent = acc + '%';
+  $('resBest').textContent = getBest(level);
+  $('newBest').classList.toggle('hidden', !isNewBest);
+
+  // 問題別結果一覧
+  const rv = $('review');
+  rv.innerHTML = '';
+  results.forEach((r,i)=>{
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    item.innerHTML =
+      '<div class="mark">'+(r.correct?'⭕':'❌')+'</div>'+
+      '<div><div class="rq">Q'+(i+1)+'. '+r.full.split('\n')[0]+'</div>'+
+      '<div class="ra">'+(r.full.split('\n')[1]||'')+'</div></div>';
+    rv.appendChild(item);
+  });
+
+  showScreen('resultScreen');
+}
+
+/* ===== ボタン配線 ===== */
+$('startBtn').addEventListener('click', startGame);
+$('goRetryBtn').addEventListener('click', startGame);
+$('resRetryBtn').addEventListener('click', startGame);
+$('goTitleBtn').addEventListener('click', ()=>{ refreshBestTitle(); showScreen('titleScreen'); });
+$('resTitleBtn').addEventListener('click', ()=>{ refreshBestTitle(); showScreen('titleScreen'); });
+
+/* ===== 初期化 ===== */
+refreshLevelUI();
+refreshLifeUI();
+refreshBestTitle();
+</script>
+</body>
+</html>
